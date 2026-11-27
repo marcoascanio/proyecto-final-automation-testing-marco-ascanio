@@ -109,3 +109,20 @@ Las capturas de pantalla se guardan en:
 - Reporte HTML configurado.
 - Logs de ejecución configurados.
 - Capturas automáticas ante fallos.
+
+## Parametrización y datos externos
+
+Se implementó parametrización utilizando Pytest.
+
+### Archivo CSV
+- datos/usuarios.csv
+- Contiene diferentes usuarios y contraseñas.
+- Permite validar login exitoso, credenciales incorrectas y usuario bloqueado.
+
+### Archivo JSON
+- datos/posts.json
+- Contiene los datos utilizados en las pruebas API.
+- Permite reutilizar información para GET, POST y DELETE.
+
+### Lectura de datos
+Se implementaron funciones en utils/helpers.py para leer archivos CSV y JSON.

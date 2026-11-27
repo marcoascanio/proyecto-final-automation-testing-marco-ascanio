@@ -1,0 +1,17 @@
+
+{
+    "consulta": {
+        "id": 1,
+        "status_esperado": 200
+    },
+    "creacion": {
+        "title": "Prueba QA Automation",
+        "body": "Test de creación de un post",
+        "userId": 1,
+        "status_esperado": 201
+    },
+    "eliminacion": {
+        "id": 1,
+        "status_esperado": 200
+    }
+}

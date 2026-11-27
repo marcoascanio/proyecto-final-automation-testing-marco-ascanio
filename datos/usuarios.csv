@@ -1,0 +1,4 @@
+usuario,clave,resultado_esperado
+standard_user,secret_sauce,exitoso
+usuario_incorrecto,clave_incorrecta,error
+locked_out_user,secret_sauce,bloqueado

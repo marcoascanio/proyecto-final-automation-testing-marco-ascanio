@@ -1,25 +1,33 @@
+import pytest
 import requests
+
+from utils.helpers import leer_posts_json
 
 BASE_URL = "https://jsonplaceholder.typicode.com"
 
+DATOS = leer_posts_json()
 
-def test_obtener_post():
-    response = requests.get(f"{BASE_URL}/posts/1")
 
-    assert response.status_code == 200
+@pytest.mark.parametrize("caso", [DATOS["consulta"]])
+def test_obtener_post(caso):
+    response = requests.get(
+        f"{BASE_URL}/posts/{caso['id']}"
+    )
+
+    assert response.status_code == caso["status_esperado"]
 
     data = response.json()
 
-    assert data["id"] == 1
+    assert data["id"] == caso["id"]
     assert "title" in data
     assert "body" in data
 
 
 def test_crear_post():
     payload = {
-        "title": "Prueba QA Automation",
-        "body": "Test de creación de un post",
-        "userId": 1
+        "title": DATOS["creacion"]["title"],
+        "body": DATOS["creacion"]["body"],
+        "userId": DATOS["creacion"]["userId"]
     }
 
     response = requests.post(
@@ -27,7 +35,7 @@ def test_crear_post():
         json=payload
     )
 
-    assert response.status_code == 201
+    assert response.status_code == DATOS["creacion"]["status_esperado"]
 
     data = response.json()
 
@@ -37,7 +45,11 @@ def test_crear_post():
 
 
 def test_eliminar_post():
-    response = requests.delete(f"{BASE_URL}/posts/1")
+    post_id = DATOS["eliminacion"]["id"]
 
-    assert response.status_code == 200
+    response = requests.delete(
+        f"{BASE_URL}/posts/{post_id}"
+    )
+
+    assert response.status_code == DATOS["eliminacion"]["status_esperado"]
     assert response.json() == {}
