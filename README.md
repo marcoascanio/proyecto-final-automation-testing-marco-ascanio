@@ -101,3 +101,11 @@ Los logs se guardan en:
 Las capturas de pantalla se guardan en:
 
 `screenshots/`
+
+## Estado del proyecto
+
+- 7 pruebas UI implementadas.
+- 3 pruebas API implementadas.
+- Reporte HTML configurado.
+- Logs de ejecución configurados.
+- Capturas automáticas ante fallos.
